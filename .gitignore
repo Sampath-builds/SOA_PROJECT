@@ -1,0 +1,16 @@
+**/target/
+**/node_modules/
+**/dist/
+**/.metadata/
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
