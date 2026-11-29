@@ -14,7 +14,7 @@ class JwtServiceTest {
 
     @BeforeEach
     void setUp() {
-        jwtService = new JwtService();
+        jwtService = new JwtService("TestOnlyJwtSecretKeyForUnitTestsOnly2026!!");
     }
 
     @Test

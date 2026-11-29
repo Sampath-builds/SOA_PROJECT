@@ -28,7 +28,8 @@ import com.marketgrid.user.service.UserService;
         controllers = {UserController.class, AuthController.class},
         properties = {
                 "eureka.client.enabled=false",
-                "spring.cloud.discovery.enabled=false"
+                "spring.cloud.discovery.enabled=false",
+                "jwt.secret=TestOnlyJwtSecretKeyForUnitTestsOnly2026!!"
         }
 )
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, JwtService.class})

@@ -21,8 +21,9 @@ class JwtServiceTest {
 
     @BeforeEach
     void setUp() {
-        jwtService = new JwtService();
-        secretKey = Keys.hmacShaKeyFor("MarketGridSecretKeyForJwtAuthentication2026".getBytes());
+        String testSecret = "TestOnlyJwtSecretKeyForUnitTestsOnly2026!!";
+        jwtService = new JwtService(testSecret);
+        secretKey = Keys.hmacShaKeyFor(testSecret.getBytes());
     }
 
     private String createToken(String subject) {

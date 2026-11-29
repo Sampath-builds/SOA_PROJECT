@@ -35,7 +35,8 @@ import io.jsonwebtoken.security.Keys;
         controllers = VendorController.class,
         properties = {
                 "eureka.client.enabled=false",
-                "spring.cloud.discovery.enabled=false"
+                "spring.cloud.discovery.enabled=false",
+                "jwt.secret=TestOnlyJwtSecretKeyForUnitTestsOnly2026!!"
         }
 )
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, JwtService.class})
@@ -51,7 +52,7 @@ class VendorSecurityTest {
     private UserClient userClient;
 
     private final SecretKey secretKey = Keys.hmacShaKeyFor(
-            "MarketGridSecretKeyForJwtAuthentication2026".getBytes()
+            "TestOnlyJwtSecretKeyForUnitTestsOnly2026!!".getBytes()
     );
 
     private String generateToken(String email) {

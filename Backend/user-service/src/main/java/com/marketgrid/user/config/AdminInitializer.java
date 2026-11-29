@@ -27,7 +27,7 @@ public class AdminInitializer implements CommandLineRunner {
             PasswordEncoder passwordEncoder,
             @Value("${app.admin.name:MarketGrid Admin}") String adminName,
             @Value("${app.admin.email:admin@marketgrid.com}") String adminEmail,
-            @Value("${app.admin.password:Admin@123}") String adminPassword,
+            @Value("${app.admin.password:}") String adminPassword,
             @Value("${app.admin.phone:9000000000}") String adminPhone) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -39,6 +39,10 @@ public class AdminInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        if (adminEmail == null || adminEmail.isBlank()
+                || adminPassword == null || adminPassword.isBlank()) {
+            return;
+        }
         if (userRepository.existsByEmail(adminEmail)) {
             return;
         }
