@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: marketgrid-frontend
+    runtime: static
+    rootDir: Frontend/marketgrid-frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://api-gateway-production-537f0187.up.railway.app
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
